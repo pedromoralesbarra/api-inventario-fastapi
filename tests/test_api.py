@@ -112,3 +112,21 @@ def test_filter_products_by_category(client: TestClient) -> None:
 
     assert response.status_code == 200
     assert len(response.json()) == 1
+
+
+def test_api_key_protects_private_endpoints(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("INVENTORY_API_KEY", "test-secret")
+
+    response = client.get("/products")
+    assert response.status_code == 401
+
+    authorized_response = client.get(
+        "/products",
+        headers={"X-API-Key": "test-secret"},
+    )
+    assert authorized_response.status_code == 200
+
+    health_response = client.get("/health")
+    assert health_response.status_code == 200

@@ -129,6 +129,27 @@ Puedes cambiar la ruta con:
 $env:INVENTORY_DB_PATH="data/inventory.db"
 ```
 
+Para proteger los endpoints de productos y reportes, define una API key:
+
+```powershell
+$env:INVENTORY_API_KEY="cambia-este-valor"
+```
+
+Luego envia la cabecera en cada solicitud protegida:
+
+```text
+X-API-Key: cambia-este-valor
+```
+
+Si `INVENTORY_API_KEY` no esta definida, la API funciona sin autenticacion para uso local.
+
+## Seguridad
+
+- Los datos locales en `data/`, `.env` y bases SQLite estan ignorados por Git.
+- GitHub Actions ejecuta pruebas y auditoria de dependencias con `pip-audit`.
+- Dependabot revisa dependencias Python y acciones de GitHub cada semana.
+- No expongas esta API en internet sin definir `INVENTORY_API_KEY`.
+
 ## Habilidades que demuestra
 
 - Desarrollo de APIs REST.
@@ -142,7 +163,6 @@ $env:INVENTORY_DB_PATH="data/inventory.db"
 
 ## Proximas mejoras
 
-- Autenticacion con usuarios.
 - Dockerfile.
 - Migracion a PostgreSQL.
 - Paginacion de productos.
